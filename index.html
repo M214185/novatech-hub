@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NovaTech Hub - Discover AI tools, technology guides, digital tips and useful tutorials.">
+<meta name="keywords" content="AI tools, technology, tutorials, tech guides">
+<meta name="author" content="NovaTech Hub">
+<title>NovaTech Hub | Explore The Future</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#080d18;--panel:#101a2c;--blue:#438cff;
+--text:#f5f8ff;--muted:#9ba9bd;
+}
+body{
+font-family:Arial,sans-serif;background:var(--bg);
+color:var(--text);line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+header{
+position:sticky;top:0;z-index:10;
+background:rgba(8,13,24,.94);
+border-bottom:1px solid #1c2a40;
+backdrop-filter:blur(15px);
+}
+nav{
+max-width:1150px;margin:auto;padding:18px 22px;
+display:flex;justify-content:space-between;
+align-items:center;gap:20px;
+}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap}
+.navlinks a{font-size:14px;color:var(--muted)}
+.navlinks a:hover{color:white}
+.hero{
+max-width:1150px;margin:auto;padding:95px 22px 75px;
+text-align:center;
+background:radial-gradient(ellipse at 50% 10%,#183c70 0%,transparent 65%);
+}
+.tag{
+display:inline-block;padding:6px 14px;
+border:1px solid #294b7d;border-radius:30px;
+color:#8bbaff;font-size:12px;
+}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.13;margin:25px 0}
+h1 span{color:#559aff}
+.hero p{color:var(--muted);max-width:650px;margin:auto}
+.search{
+display:flex;max-width:510px;margin:30px auto 0;
+background:var(--panel);border:1px solid #263953;
+padding:7px;border-radius:12px;
+}
+.search input{
+flex:1;min-width:0;background:transparent;
+border:0;outline:0;color:white;padding:10px;
+}
+.search button,.btn{
+background:var(--blue);color:white;border:0;
+padding:11px 19px;border-radius:8px;cursor:pointer;
+font-weight:bold;
+}
+section{max-width:1150px;margin:auto;padding:55px 22px}
+.section-head{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:25px;gap:15px;
+}
+h2{font-size:27px}
+.section-head p{color:var(--muted);font-size:13px}
+.grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.card{
+background:var(--panel);border:1px solid #1d304a;
+border-radius:15px;padding:23px;
+transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.emoji{font-size:30px;margin-bottom:12px}
+.category{font-size:11px;color:#6daaff;text-transform:uppercase}
+.card h3{margin:8px 0;font-size:19px}
+.card p{font-size:13px;color:var(--muted);margin-bottom:16px}
+.read{color:#72aaff;font-size:13px;font-weight:bold}
+.adbox{
+border:1px dashed #40516b;border-radius:12px;
+padding:28px;text-align:center;color:#74849c;
+font-size:12px;margin:25px 0;
+}
+.newsletter{
+background:linear-gradient(120deg,#142d50,#10213b);
+border:1px solid #284b79;border-radius:18px;
+padding:35px;text-align:center;
+}
+.newsletter p{color:var(--muted);margin:10px 0 20px}
+footer{
+border-top:1px solid #1d304a;padding:35px 20px;
+text-align:center;color:var(--muted);font-size:13px;
+}
+footer a{margin:0 9px;color:#91baff}
+.hidden{display:none!important}
+#article{
+max-width:850px;margin:35px auto;padding:25px;
+}
+#article p{color:#bdc9da;margin:16px 0}
+#article h2{margin-top:25px}
+@media(max-width:750px){
+.grid{grid-template-columns:repeat(2,1fr)}
+nav{flex-direction:column}
+.hero{padding-top:65px}
+}
+@media(max-width:500px){
+.grid{grid-template-columns:1fr}
+.section-head{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<a class="logo" href="#" onclick="home()">NOVA<span>TECH</span> HUB</a>
+<div class="navlinks">
+<a href="#" onclick="home()">Home</a>
+<a href="#articles">Articles</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</header>
+
+<main id="home">
+
+<div class="hero">
+<div class="tag">WELCOME TO THE FUTURE</div>
+<h1>Explore The <span>Digital Future.</span></h1>
+<p>
+Discover useful AI tools, technology guides, digital skills
+and easy tutorials. Learn something new every day with NovaTech Hub.
+</p>
+<div class="search">
+<input id="searchInput" placeholder="Search articles..." oninput="searchArticles()">
+<button onclick="searchArticles()">Search</button>
+</div>
+</div>
+
+<section id="categories">
+<div class="section-head">
+<div>
+<h2>Explore Categories</h2>
+<p>Find something interesting to learn.</p>
+</div>
+</div>
+<div class="grid">
+<div class="card">
+<div class="emoji">🤖</div>
+<h3>Artificial Intelligence</h3>
+<p>AI tools, practical guides and new technology.</p>
+<a class="read" href="#articles" onclick="filterCategory('AI')">Explore →</a>
+</div>
+<div class="card">
+<div class="emoji">💻</div>
+<h3>Technology</h3>
+<p>Explore computers, apps and digital innovations.</p>
+<a class="read" href="#articles" onclick="filterCategory('Technology')">Explore →</a>
+</div>
+<div class="card">
+<div class="emoji">📚</div>
+<h3>How-To Guides</h3>
+<p>Simple tutorials to help you learn new skills.</p>
+<a class="read" href="#articles" onclick="filterCategory('Guides')">Explore →</a>
+</div>
+</div>
+</section>
+
+<section id="articles">
+<div class="section-head">
+<div>
+<h2>Latest Articles</h2>
+<p>Learn, discover and explore.</p>
+</div>
+<button class="btn" onclick="showAll()">All Articles</button>
+</div>
+
+<div class="grid" id="articleGrid">
+
+<div class="card article-card" data-category="AI">
+<div class="emoji">🤖</div>
+<div class="category">AI TOOLS</div>
+<h3>What Is Artificial Intelligence?</h3>
+<p>Understand AI, how it works and where people use it in everyday life.</p>
+<a class="read" href="#article" onclick="openArticle(0)">Read Article →</a>
+</div>
+
+<div class="card article-card" data-category="Technology">
+<div class="emoji">💻</div>
+<div class="category">TECHNOLOGY</div>
+<h3>How to Keep Your Computer Secure</h3>
+<p>Learn simple ways to protect your computer and online accounts.</p>
+<a class="read" href="#article" onclick="openArticle(1)">Read Article →</a>
+</div>
+
+<div class="card article-card" data-category="Guides">
+<div class="emoji">🌐</div>
+<div class="category">HOW-TO GUIDES</div>
+<h3>How Websites Work</h3>
+<p>Discover the basics of websites, browsers, hosting and domains.</p>
+<a class="read" href="#article" onclick="openArticle(2)">Read Article →</a>
+</div>
+
+<div class="card article-card" data-category="AI">
+<div class="emoji">✨</div>
+<div class="category">AI TOOLS</div>
+<h3>How to Write Better AI Prompts</h3>
+<p>Learn how clear instructions can improve AI-generated results.</p>
+<a class="read" href="#article" onclick="openArticle(3)">Read Article →</a>
+</div>
+
+<div class="card article-card" data-category="Technology">
+<div class="emoji">📱</div>
+<div class="category">TECHNOLOGY</div>
+<h3>Understanding Cloud Storage</h3>
+<p>Learn what cloud storage is and how it helps store digital files.</p>
+<a class="read" href="#article" onclick="openArticle(4)">Read Article →</a>
+</div>
+
+<div class="card article-card" data-category="Guides">
+<div class="emoji">🔍</div>
+<div class="category">HOW-TO GUIDES</div>
+<h3>How Search Engines Work</h3>
+<p>Explore how search engines discover and organize web pages.</p>
+<a class="read" href="#article" onclick="openArticle(5)">Read Article →</a>
+</div>
+
+</div>
+
+<div class="adbox">
+ADVERTISEMENT SPACE<br>
+Add your approved Google AdSense code here later.
+</div>
+</section>
+
+<section id="about">
+<div class="newsletter">
+<h2>Welcome to NovaTech Hub</h2>
+<p>
+Our goal is to make technology easier to understand.
+We publish educational guides, technology information and
+helpful digital tutorials.
+</p>
+</div>
+</section>
+
+<section id="contact">
+<div class="card">
+<h2>Contact Us</h2>
+<p>Have a question, suggestion or feedback?</p>
+<p>Email: <a class="read" href="mailto:your-email@example.com">your-email@example.com</a></p>
+<p>Replace this placeholder with your real contact email.</p>
+</div>
+</section>
+
+</main>
+
+<article id="article" class="hidden">
+<button class="btn" onclick="home()">← Back to Home</button>
+<div id="articleContent"></div>
+</article>
+
+<footer>
+<p>© 2026 NovaTech Hub. All rights reserved.</p>
+<p style="margin-top:12px">
+<a href="#about">About Us</a>
+<a href="#contact">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms</a>
+</p>
+<p style="margin-top:12px">Explore. Learn. Innovate.</p>
+</footer>
+
+<script>
+const articles = [
+{
+title:"What Is Artificial Intelligence?",
+category:"AI TOOLS",
+body:`<h2>Introduction</h2>
+<p>Artificial Intelligence (AI) is a field of technology that develops computer systems capable of performing tasks that normally require human intelligence.</p>
+<h2>How Does AI Work?</h2>
+<p>AI systems use data, algorithms and machine learning techniques to identify patterns and produce results. Different AI systems are designed for different tasks.</p>
+<h2>Everyday Uses</h2>
+<p>AI is used in translation tools, voice assistants, image recognition, recommendation systems and many other applications.</p>
+<h2>Conclusion</h2>
+<p>Understanding AI can help people make better use of modern digital technology.</p>`
+},
+{
+title:"How to Keep Your Computer Secure",
+category:"TECHNOLOGY",
+body:`<h2>Introduction</h2>
+<p>Computer security helps protect your files, accounts and personal information from digital threats.</p>
+<h2>Useful Security Habits</h2>
+<p>Keep your operating system updated, use strong unique passwords, enable two-factor authentication and download software from trusted sources.</p>
+<h2>Be Careful Online</h2>
+<p>Avoid suspicious links and unexpected attachments. Check website addresses before entering personal information.</p>
+<h2>Conclusion</h2>
+<p>Good digital habits can make your computer safer.</p>`
+},
+{
+title:"How Websites Work",
+category:"HOW-TO GUIDES",
+body:`<h2>Introduction</h2>
+<p>A website is a collection of connected web pages that people can access through a browser.</p>
+<h2>HTML, CSS and JavaScript</h2>
+<p>HTML provides page structure, CSS controls appearance and JavaScript adds interactive features.</p>
+<h2>Hosting and Domains</h2>
+<p>Web hosting stores website files on a server. A domain is the address visitors use to reach a website.</p>
+<h2>Conclusion</h2>
+<p>These technologies work together to make modern websites possible.</p>`
+},
+{
+title:"How to Write Better AI Prompts",
+category:"AI TOOLS",
+body:`<h2>Introduction</h2>
+<p>A prompt is an instruction or question given to an AI system.</p>
+<h2>Be Clear</h2>
+<p>Explain your goal, provide relevant context and describe the format you want.</p>
+<h2>Give Examples</h2>
+<p>When appropriate, examples help explain the style and type of output you need.</p>
+<h2>Improve Your Results</h2>
+<p>Review the result and refine your instructions when necessary.</p>`
+},
+{
+title:"Understanding Cloud Storage",
+category:"TECHNOLOGY",
+body:`<h2>What Is Cloud Storage?</h2>
+<p>Cloud storage allows users to store digital files on remote servers accessed through the internet.</p>
+<h2>Why Use It?</h2>
+<p>It can make files accessible across devices and provide a convenient way to back up important information.</p>
+<h2>Stay Secure</h2>
+<p>Choose strong passwords and enable account security features.</p>`
+},
+{
+title:"How Search Engines Work",
+category:"HOW-TO GUIDES",
+body:`<h2>Introduction</h2>
+<p>Search engines help people find information across the internet.</p>
+<h2>Crawling</h2>
+<p>Automated programs discover pages and follow links across websites.</p>
+<h2>Indexing</h2>
+<p>Search engines organize information they discover so it can be retrieved.</p>
+<h2>Ranking</h2>
+<p>Search systems use many signals to determine which results may best answer a search.</p>`
+}
+];
+
+function openArticle(index){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("article").classList.remove("hidden");
+const a=articles[index];
+document.getElementById("articleContent").innerHTML=
+`<div class="category">${a.category}</div>
+<h1 style="font-size:36px;margin:15px 0">${a.title}</h1>
+${a.body}`;
+window.scrollTo(0,0);
+}
+
+function home(){
+document.getElementById("home").classList.remove("hidden");
+document.getElementById("article").classList.add("hidden");
+}
+
+function searchArticles(){
+const q=document.getElementById("searchInput").value.toLowerCase();
+document.querySelectorAll(".article-card").forEach(card=>{
+card.classList.toggle("hidden",
+!card.innerText.toLowerCase().includes(q));
+});
+}
+
+function filterCategory(category){
+home();
+document.querySelectorAll(".article-card").forEach(card=>{
+card.classList.toggle("hidden",
+card.dataset.category!==category);
+});
+}
+
+function showAll(){
+document.querySelectorAll(".article-card").forEach(card=>{
+card.classList.remove("hidden");
+});
+document.getElementById("searchInput").value="";
+}
+</script>
+
+</body>
+</html>
